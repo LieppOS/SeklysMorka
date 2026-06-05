@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SeklysMorka" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowNoTitle">true</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="fontFamily">sans</item>
+        <item name="android:colorAccent">?attr/colorPrimary</item>
+        <item name="colorAccent">?attr/colorPrimary</item>
+        <item name="colorPrimary">@color/lineage_settings_accent</item>
+        <item name="colorOnPrimary">@color/lineage_settings_on_accent</item>
+        <item name="colorPrimaryContainer">@color/lineage_settings_accent_container</item>
+        <item name="colorOnPrimaryContainer">@color/lineage_settings_on_accent_container</item>
+        <item name="colorSecondary">@color/lineage_settings_secondary</item>
+        <item name="colorSurface">@color/lineage_settings_surface</item>
+        <item name="colorSurfaceContainer">@color/lineage_settings_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/lineage_settings_surface_container_high</item>
+        <item name="android:colorBackground">@color/lineage_settings_surface</item>
+        <item name="colorOnSurface">@color/lineage_settings_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/lineage_settings_on_surface_variant</item>
+        <item name="colorOutline">@color/lineage_settings_outline</item>
+        <item name="colorOutlineVariant">@color/lineage_settings_outline_variant</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="toolbarStyle">@style/Widget.SeklysMorka.Toolbar</item>
+        <item name="textInputStyle">@style/Widget.SeklysMorka.TextInputLayout</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.SeklysMorka.MaterialAlertDialog</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.SeklysMorka.MaterialAlertDialog</item>
+        <item name="preferenceTheme">@style/ThemeOverlay.SeklysMorka.Preference</item>
+    </style>
+
+    <style name="Widget.SeklysMorka.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="titleTextAppearance">@style/TextAppearance.SeklysMorka.ToolbarTitle</item>
+        <item name="titleTextColor">?attr/colorOnSurface</item>
+        <item name="navigationIconTint">?attr/colorOnSurface</item>
+        <item name="android:background">?attr/colorSurface</item>
+        <item name="backgroundTint">?attr/colorSurface</item>
+        <item name="android:elevation">0dp</item>
+    </style>
+
+    <style name="TextAppearance.SeklysMorka.ToolbarTitle" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Widget.SeklysMorka.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox.Dense">
+        <item name="boxStrokeColor">?attr/colorOutline</item>
+        <item name="hintTextColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="ThemeOverlay.SeklysMorka.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">?attr/colorSurfaceContainerHigh</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.SeklysMorka.DialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.SeklysMorka.DialogButton</item>
+    </style>
+
+    <style name="Widget.SeklysMorka.DialogButton" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+
+    <style name="ThemeOverlay.SeklysMorka.Preference" parent="PreferenceThemeOverlay">
+        <item name="preferenceCategoryTitleTextAppearance">@style/TextAppearance.SeklysMorka.PreferenceCategory</item>
+        <item name="preferenceCategoryTitleTextColor">?attr/colorPrimary</item>
+        <item name="preferenceFragmentListStyle">@style/Widget.SeklysMorka.PreferenceList</item>
+    </style>
+
+    <style name="Widget.SeklysMorka.PreferenceList" parent="PreferenceFragmentList.Material">
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:clipToPadding">false</item>
+        <item name="android:background">?attr/colorSurfaceContainer</item>
+    </style>
+
+    <style name="TextAppearance.SeklysMorka.PreferenceCategory" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>

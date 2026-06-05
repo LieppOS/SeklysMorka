@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#006D40</color>
+    <color name="lineage_settings_accent">#006D40</color>
+    <color name="lineage_settings_accent_container">#A5F2BD</color>
+    <color name="lineage_settings_on_accent">#FFFFFF</color>
+    <color name="lineage_settings_on_accent_container">#00210F</color>
+    <color name="lineage_settings_on_surface">#191C19</color>
+    <color name="lineage_settings_on_surface_variant">#414941</color>
+    <color name="lineage_settings_outline">#717971</color>
+    <color name="lineage_settings_outline_variant">#C1C9BF</color>
+    <color name="lineage_settings_secondary">#506352</color>
+    <color name="lineage_settings_surface">#FBFDF7</color>
+    <color name="lineage_settings_surface_container">#EEF2EA</color>
+    <color name="lineage_settings_surface_container_high">#E8ECE4</color>
+    <item name="action_clear_log" type="id"/>
+    <string name="add_contact">Add Contact</string>
+    <string name="allow_wipe">Allow wipe command</string>
+    <string name="allow_wipe_warning">WARNING: This contact will be able to factory reset the device</string>
+    <string name="app_name">SeklysMorka</string>
+    <string name="authorized_contacts">Authorized Contacts</string>
+    <string name="cancel">Cancel</string>
+    <string name="category_configuration">Configuration</string>
+    <string name="category_general">General</string>
+    <string name="clear_log">Clear Log</string>
+    <string name="command_log">Command Log</string>
+    <string name="commands">Commands</string>
+    <string name="commands_summary_format">%1$d of %2$d enabled</string>
+    <string name="contact_actions_title">Contact: %1$s</string>
+    <string name="contact_can_wipe"> (can wipe)</string>
+    <string name="contact_disabled"> [disabled]</string>
+    <string name="contacts_summary_format">%1$d authorized contacts</string>
+    <string name="delete">Delete</string>
+    <string name="disable">Disable</string>
+    <string name="enable">Enable</string>
+    <string name="enabled">Enabled</string>
+    <string name="help_command">Help</string>
+    <string name="log_summary">View recent command activity</string>
+    <string name="master_pin">Master PIN</string>
+    <string name="master_pin_not_set">No PIN set</string>
+    <string name="master_pin_set">PIN is set</string>
+    <string name="master_pin_summary">Required for reboot and wipe commands</string>
+    <string name="name_hint">Name</string>
+    <string name="no_contacts">No authorized contacts</string>
+    <string name="no_logs">No command logs</string>
+    <string name="notification_channel_desc">Notifications for SMS command processing</string>
+    <string name="notification_channel_name">Command Service</string>
+    <string name="phone_hint">Phone number (E.164)</string>
+    <string name="save">Save</string>
+    <string name="service_enabled">Service Enabled</string>
+    <string name="service_enabled_summary">Listen for incoming SMS commands</string>
+    <string name="service_notification_text">Listening for SMS commands</string>
+    <string name="service_notification_title">SeklysMorka Active</string>
+    <string name="settings_summary">SMS remote control — locate, ring, lock, wipe</string>
+    <string name="test_mode">Test Mode</string>
+    <string name="test_mode_desc">Commands are logged but not executed</string>
+    <string name="trigger_phrase">Trigger phrase</string>
+    <style name="TextAppearance.SeklysMorka.PreferenceCategory" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+    <style name="TextAppearance.SeklysMorka.ToolbarTitle" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="Theme.SeklysMorka" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowNoTitle">true</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="fontFamily">sans</item>
+        <item name="android:colorAccent">?attr/colorPrimary</item>
+        <item name="colorAccent">?attr/colorPrimary</item>
+        <item name="colorPrimary">@color/lineage_settings_accent</item>
+        <item name="colorOnPrimary">@color/lineage_settings_on_accent</item>
+        <item name="colorPrimaryContainer">@color/lineage_settings_accent_container</item>
+        <item name="colorOnPrimaryContainer">@color/lineage_settings_on_accent_container</item>
+        <item name="colorSecondary">@color/lineage_settings_secondary</item>
+        <item name="colorSurface">@color/lineage_settings_surface</item>
+        <item name="colorSurfaceContainer">@color/lineage_settings_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/lineage_settings_surface_container_high</item>
+        <item name="android:colorBackground">@color/lineage_settings_surface</item>
+        <item name="colorOnSurface">@color/lineage_settings_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/lineage_settings_on_surface_variant</item>
+        <item name="colorOutline">@color/lineage_settings_outline</item>
+        <item name="colorOutlineVariant">@color/lineage_settings_outline_variant</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="toolbarStyle">@style/Widget.SeklysMorka.Toolbar</item>
+        <item name="textInputStyle">@style/Widget.SeklysMorka.TextInputLayout</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.SeklysMorka.MaterialAlertDialog</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.SeklysMorka.MaterialAlertDialog</item>
+        <item name="preferenceTheme">@style/ThemeOverlay.SeklysMorka.Preference</item>
+    </style>
+    <style name="ThemeOverlay.SeklysMorka.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">?attr/colorSurfaceContainerHigh</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.SeklysMorka.DialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.SeklysMorka.DialogButton</item>
+    </style>
+    <style name="ThemeOverlay.SeklysMorka.Preference" parent="PreferenceThemeOverlay">
+        <item name="preferenceCategoryTitleTextAppearance">@style/TextAppearance.SeklysMorka.PreferenceCategory</item>
+        <item name="preferenceCategoryTitleTextColor">?attr/colorPrimary</item>
+        <item name="preferenceFragmentListStyle">@style/Widget.SeklysMorka.PreferenceList</item>
+    </style>
+    <style name="Widget.SeklysMorka.DialogButton" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+    <style name="Widget.SeklysMorka.PreferenceList" parent="PreferenceFragmentList.Material">
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:clipToPadding">false</item>
+        <item name="android:background">?attr/colorSurfaceContainer</item>
+    </style>
+    <style name="Widget.SeklysMorka.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox.Dense">
+        <item name="boxStrokeColor">?attr/colorOutline</item>
+        <item name="hintTextColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+    <style name="Widget.SeklysMorka.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="titleTextAppearance">@style/TextAppearance.SeklysMorka.ToolbarTitle</item>
+        <item name="titleTextColor">?attr/colorOnSurface</item>
+        <item name="navigationIconTint">?attr/colorOnSurface</item>
+        <item name="android:background">?attr/colorSurface</item>
+        <item name="backgroundTint">?attr/colorSurface</item>
+        <item name="android:elevation">0dp</item>
+    </style>
+</resources>

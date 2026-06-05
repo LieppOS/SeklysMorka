@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SeklysMorka</string>
+    <string name="service_enabled">Service Enabled</string>
+    <string name="master_pin">Master PIN</string>
+    <string name="test_mode">Test Mode</string>
+    <string name="test_mode_desc">Commands are logged but not executed</string>
+    <string name="authorized_contacts">Authorized Contacts</string>
+    <string name="commands">Commands</string>
+    <string name="help_command">Help</string>
+    <string name="command_log">Command Log</string>
+    <string name="add_contact">Add Contact</string>
+    <string name="name_hint">Name</string>
+    <string name="phone_hint">Phone number (E.164)</string>
+    <string name="allow_wipe">Allow wipe command</string>
+    <string name="allow_wipe_warning">WARNING: This contact will be able to factory reset the device</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="enabled">Enabled</string>
+    <string name="trigger_phrase">Trigger phrase</string>
+    <string name="no_contacts">No authorized contacts</string>
+    <string name="no_logs">No command logs</string>
+    <string name="clear_log">Clear Log</string>
+    <string name="notification_channel_name">Command Service</string>
+    <string name="notification_channel_desc">Notifications for SMS command processing</string>
+    <string name="service_notification_title">SeklysMorka Active</string>
+    <string name="service_notification_text">Listening for SMS commands</string>
+    <string name="settings_summary">SMS remote control — locate, ring, lock, wipe</string>
+    <string name="category_general">General</string>
+    <string name="category_configuration">Configuration</string>
+    <string name="service_enabled_summary">Listen for incoming SMS commands</string>
+    <string name="master_pin_summary">Required for reboot and wipe commands</string>
+    <string name="master_pin_set">PIN is set</string>
+    <string name="master_pin_not_set">No PIN set</string>
+    <string name="contacts_summary_format">%1$d authorized contacts</string>
+    <string name="commands_summary_format">%1$d of %2$d enabled</string>
+    <string name="log_summary">View recent command activity</string>
+    <string name="contact_can_wipe"> (can wipe)</string>
+    <string name="contact_disabled"> [disabled]</string>
+    <string name="enable">Enable</string>
+    <string name="disable">Disable</string>
+    <string name="contact_actions_title">Contact: %1$s</string>
+</resources>

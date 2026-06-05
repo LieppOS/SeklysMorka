@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#8FD8A8</color>
+    <color name="lineage_settings_accent">#8FD8A8</color>
+    <color name="lineage_settings_accent_container">#00522E</color>
+    <color name="lineage_settings_on_accent">#00391F</color>
+    <color name="lineage_settings_on_accent_container">#A5F2BD</color>
+    <color name="lineage_settings_on_surface">#E1E4DC</color>
+    <color name="lineage_settings_on_surface_variant">#C1C9BF</color>
+    <color name="lineage_settings_outline">#8B9389</color>
+    <color name="lineage_settings_outline_variant">#414941</color>
+    <color name="lineage_settings_secondary">#B8CCB9</color>
+    <color name="lineage_settings_surface">#111411</color>
+    <color name="lineage_settings_surface_container">#1D211D</color>
+    <color name="lineage_settings_surface_container_high">#282B27</color>
+    <style name="Theme.SeklysMorka" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowNoTitle">true</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="fontFamily">sans</item>
+        <item name="android:colorAccent">?attr/colorPrimary</item>
+        <item name="colorAccent">?attr/colorPrimary</item>
+        <item name="colorPrimary">@color/lineage_settings_accent</item>
+        <item name="colorOnPrimary">@color/lineage_settings_on_accent</item>
+        <item name="colorPrimaryContainer">@color/lineage_settings_accent_container</item>
+        <item name="colorOnPrimaryContainer">@color/lineage_settings_on_accent_container</item>
+        <item name="colorSecondary">@color/lineage_settings_secondary</item>
+        <item name="colorSurface">@color/lineage_settings_surface</item>
+        <item name="colorSurfaceContainer">@color/lineage_settings_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/lineage_settings_surface_container_high</item>
+        <item name="android:colorBackground">@color/lineage_settings_surface</item>
+        <item name="colorOnSurface">@color/lineage_settings_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/lineage_settings_on_surface_variant</item>
+        <item name="colorOutline">@color/lineage_settings_outline</item>
+        <item name="colorOutlineVariant">@color/lineage_settings_outline_variant</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="toolbarStyle">@style/Widget.SeklysMorka.Toolbar</item>
+        <item name="textInputStyle">@style/Widget.SeklysMorka.TextInputLayout</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.SeklysMorka.MaterialAlertDialog</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.SeklysMorka.MaterialAlertDialog</item>
+        <item name="preferenceTheme">@style/ThemeOverlay.SeklysMorka.Preference</item>
+    </style>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lineage_settings_accent">#8FD8A8</color>
+    <color name="lineage_settings_on_accent">#00391F</color>
+    <color name="lineage_settings_accent_container">#00522E</color>
+    <color name="lineage_settings_on_accent_container">#A5F2BD</color>
+    <color name="lineage_settings_secondary">#B8CCB9</color>
+    <color name="lineage_settings_surface">#111411</color>
+    <color name="lineage_settings_surface_container">#1D211D</color>
+    <color name="lineage_settings_surface_container_high">#282B27</color>
+    <color name="lineage_settings_on_surface">#E1E4DC</color>
+    <color name="lineage_settings_on_surface_variant">#C1C9BF</color>
+    <color name="lineage_settings_outline">#8B9389</color>
+    <color name="lineage_settings_outline_variant">#414941</color>
+    <color name="ic_launcher_background">#8FD8A8</color>
+</resources>
