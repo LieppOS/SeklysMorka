@@ -6,7 +6,7 @@ import android.content.Intent
 import android.provider.Telephony
 import android.util.Log
 import com.seklysmorka.remote.SeklysMorkaApp
-import com.seklysmorka.remote.data.entities.CommandType
+import com.seklysmorka.remote.commands.CommandMatcher
 import com.seklysmorka.remote.service.CommandService
 import com.seklysmorka.remote.util.PhoneUtils
 import kotlinx.coroutines.launch
@@ -36,7 +36,7 @@ class SmsReceiver : BroadcastReceiver() {
         if (body.isEmpty()) return
 
         val normalizedSender = PhoneUtils.normalizeToE164(senderNumber)
-        Log.d(TAG, "SMS from: $normalizedSender, body: \"$body\"")
+        Log.d(TAG, "SMS received from ${PhoneUtils.redact(normalizedSender)} (${body.length} chars)")
 
         val pendingResult = goAsync()
 
@@ -44,40 +44,33 @@ class SmsReceiver : BroadcastReceiver() {
             try {
                 val db = app.database
                 val contacts = db.contactDao().getAll()
-                Log.d(TAG, "Authorized contacts: ${contacts.map { "${it.name}=${it.phoneNumber}" }}")
+                Log.d(TAG, "Loaded ${contacts.size} authorized contact(s)")
                 val contact = contacts.find { PhoneUtils.phonesMatch(it.phoneNumber, normalizedSender) }
                 if (contact == null) {
-                    Log.d(TAG, "Sender $normalizedSender NOT in authorized contacts, ignoring")
+                    Log.d(TAG, "Sender ${PhoneUtils.redact(normalizedSender)} is not authorized, ignoring")
                     return@launch
                 }
                 if (!contact.enabled) {
-                    Log.d(TAG, "Contact ${contact.name} is DISABLED, ignoring")
+                    Log.d(TAG, "Authorized contact id=${contact.id} is disabled, ignoring")
                     return@launch
                 }
-                Log.d(TAG, "Sender matched contact: ${contact.name}")
+                Log.d(TAG, "Sender matched authorized contact id=${contact.id}")
 
                 val configs = db.commandConfigDao().getEnabled()
-                val bodyLower = body.lowercase()
-                Log.d(TAG, "Enabled commands: ${configs.map { "${it.commandType}=\"${it.triggerPhrase}\"" }}")
+                Log.d(TAG, "Enabled commands: ${configs.map { it.commandType }}")
 
-                val matched = configs.find { config ->
-                    val trigger = config.triggerPhrase.lowercase()
-                    if (config.commandType.requiresPin()) {
-                        bodyLower == trigger || bodyLower.startsWith("$trigger ")
-                    } else {
-                        bodyLower == trigger
-                    }
-                }
+                val matched = CommandMatcher.findMatch(configs, body)
                 if (matched == null) {
-                    Log.d(TAG, "No trigger matched for body: \"$bodyLower\"")
+                    Log.d(TAG, "No trigger matched for SMS body (${body.length} chars)")
                     return@launch
                 }
-                Log.d(TAG, "Matched command: ${matched.commandType}, starting CommandService")
+                Log.d(TAG, "Matched command: ${matched.config.commandType}, starting CommandService")
 
                 val serviceIntent = Intent(context, CommandService::class.java).apply {
-                    putExtra(CommandService.EXTRA_COMMAND_TYPE, matched.commandType.name)
+                    putExtra(CommandService.EXTRA_COMMAND_TYPE, matched.config.commandType.name)
                     putExtra(CommandService.EXTRA_SENDER, normalizedSender)
-                    putExtra(CommandService.EXTRA_MESSAGE_BODY, body)
+                    putExtra(CommandService.EXTRA_ARGUMENTS, matched.arguments)
+                    putExtra(CommandService.EXTRA_PIN, matched.pin)
                     putExtra(CommandService.EXTRA_CAN_WIPE, contact.canWipe)
                 }
                 context.startForegroundService(serviceIntent)
@@ -87,7 +80,4 @@ class SmsReceiver : BroadcastReceiver() {
         }
     }
 
-    private fun CommandType.requiresPin(): Boolean {
-        return this == CommandType.REBOOT || this == CommandType.WIPE
-    }
 }

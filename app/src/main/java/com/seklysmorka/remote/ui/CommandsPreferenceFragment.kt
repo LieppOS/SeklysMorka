@@ -97,9 +97,13 @@ class CommandsPreferenceFragment : PreferenceFragmentCompat() {
                     return@setPositiveButton
                 }
                 viewLifecycleOwner.lifecycleScope.launch {
-                    app.database.commandConfigDao().update(
-                        config.copy(triggerPhrase = trigger, enabled = enabled)
-                    )
+                    runCatching {
+                        app.database.commandConfigDao().update(
+                            config.copy(triggerPhrase = trigger, enabled = enabled)
+                        )
+                    }.onFailure {
+                        Toast.makeText(requireContext(), "Trigger phrase already exists", Toast.LENGTH_SHORT).show()
+                    }
                 }
             }
             .setNegativeButton(R.string.cancel, null)

@@ -14,6 +14,7 @@ import com.seklysmorka.remote.commands.CommandExecutor
 import com.seklysmorka.remote.commands.CommandResult
 import com.seklysmorka.remote.data.entities.CommandLog
 import com.seklysmorka.remote.data.entities.CommandType
+import com.seklysmorka.remote.util.PhoneUtils
 import kotlinx.coroutines.*
 
 class CommandService : Service() {
@@ -39,7 +40,8 @@ class CommandService : Service() {
             return START_NOT_STICKY
         }
 
-        val body = intent.getStringExtra(EXTRA_MESSAGE_BODY) ?: ""
+        val arguments = intent.getStringExtra(EXTRA_ARGUMENTS).orEmpty()
+        val pin = intent.getStringExtra(EXTRA_PIN)
         val canWipe = intent.getBooleanExtra(EXTRA_CAN_WIPE, false)
 
         val commandType = try {
@@ -59,10 +61,10 @@ class CommandService : Service() {
                 result = if (foregroundError != null) {
                     foregroundError
                 } else if (testMode) {
-                    executor.getTestResult(commandType, body, canWipe)
+                    executor.getTestResult(commandType, arguments, pin, canWipe)
                         .withReplyPrefix("[TEST] ")
                 } else {
-                    executor.execute(commandType, body, canWipe)
+                    executor.execute(commandType, arguments, pin, canWipe)
                 }
             } catch (e: Exception) {
                 result = CommandResult.failure("Error: ${e.message ?: e.javaClass.simpleName}")
@@ -81,7 +83,7 @@ class CommandService : Service() {
             try {
                 app.database.commandLogDao().insert(
                     CommandLog(
-                        sender = sender,
+                        sender = PhoneUtils.redact(sender),
                         commandType = commandType,
                         success = loggedResult.success,
                         message = loggedResult.logMessage()
@@ -116,10 +118,11 @@ class CommandService : Service() {
     private fun upgradeForegroundTypeFor(commandType: CommandType, testMode: Boolean): CommandResult? {
         if (testMode) return null
 
-        val type = when (commandType) {
-            CommandType.LOCATE -> locationForegroundServiceType()
-            CommandType.STATUS -> locationForegroundServiceType()
-            CommandType.CAMERA_SNAP -> cameraForegroundServiceType()
+        val type = when {
+            commandType == CommandType.LOCATE -> locationForegroundServiceType()
+            commandType == CommandType.STATUS -> locationForegroundServiceType()
+            commandType == CommandType.CAMERA_SNAP -> cameraForegroundServiceType()
+            commandType.requiresPin -> cameraForegroundServiceType()
             else -> return null
         }
 
@@ -127,8 +130,12 @@ class CommandService : Service() {
             startForegroundWithType(type)
             null
         } catch (e: SecurityException) {
-            val permissionName = if (commandType == CommandType.CAMERA_SNAP) "Camera" else "Location"
-            CommandResult.failure("Error: $permissionName permission not granted")
+            if (commandType.requiresPin) {
+                null // Optional: only needed if a wrong PIN triggers intruder photo capture.
+            } else {
+                val permissionName = if (commandType == CommandType.CAMERA_SNAP) "Camera" else "Location"
+                CommandResult.failure("Error: $permissionName permission not granted")
+            }
         }
     }
 
@@ -164,7 +171,8 @@ class CommandService : Service() {
         const val NOTIFICATION_ID = 1
         const val EXTRA_COMMAND_TYPE = "command_type"
         const val EXTRA_SENDER = "sender"
-        const val EXTRA_MESSAGE_BODY = "message_body"
+        const val EXTRA_ARGUMENTS = "arguments"
+        const val EXTRA_PIN = "pin"
         const val EXTRA_CAN_WIPE = "can_wipe"
         private const val LOG_RETENTION = 500
     }

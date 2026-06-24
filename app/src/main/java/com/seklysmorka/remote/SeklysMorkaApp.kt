@@ -7,6 +7,8 @@ import com.google.android.material.color.DynamicColors
 import com.seklysmorka.remote.data.AppDatabase
 import com.seklysmorka.remote.data.entities.CommandConfig
 import com.seklysmorka.remote.data.entities.CommandType
+import com.seklysmorka.remote.monitor.WatchdogScheduler
+import com.seklysmorka.remote.service.LocationTrackingService
 import com.seklysmorka.remote.util.PrefsManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -23,27 +25,43 @@ class SeklysMorkaApp : Application() {
         DynamicColors.applyToActivitiesIfAvailable(this)
         database = AppDatabase.getInstance(this)
         prefs = PrefsManager(this)
-        createNotificationChannel()
+        createNotificationChannels()
         seedDefaultCommands()
+        if (prefs.serviceEnabled) {
+            WatchdogScheduler.schedule(this)
+        }
+        if (prefs.locationTrackingEnabled) {
+            LocationTrackingService.setTrackingEnabled(this, true)
+        }
     }
 
-    private fun createNotificationChannel() {
-        val channel = NotificationChannel(
+    private fun createNotificationChannels() {
+        val commandChannel = NotificationChannel(
             CHANNEL_ID,
             getString(R.string.notification_channel_name),
             NotificationManager.IMPORTANCE_LOW
         ).apply {
             description = getString(R.string.notification_channel_desc)
         }
+        val trackingChannel = NotificationChannel(
+            TRACKING_CHANNEL_ID,
+            getString(R.string.tracking_notification_channel_name),
+            NotificationManager.IMPORTANCE_LOW
+        ).apply {
+            description = getString(R.string.tracking_notification_channel_desc)
+        }
         val nm = getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(channel)
+        nm.createNotificationChannels(listOf(commandChannel, trackingChannel))
     }
 
     private fun seedDefaultCommands() {
         appScope.launch {
-            CommandType.values().forEach { type ->
-                val existing = database.commandConfigDao().getByType(type)
-                if (existing == null) {
+            val existingTypes = database.commandConfigDao().getAll()
+                .map { it.commandType }
+                .toSet()
+            CommandType.entries
+                .filter { it !in existingTypes }
+                .forEach { type ->
                     database.commandConfigDao().insert(
                         CommandConfig(
                             commandType = type,
@@ -52,11 +70,11 @@ class SeklysMorkaApp : Application() {
                         )
                     )
                 }
-            }
         }
     }
 
     companion object {
         const val CHANNEL_ID = "seklysmorka_service"
+        const val TRACKING_CHANNEL_ID = "seklysmorka_location_tracking"
     }
 }

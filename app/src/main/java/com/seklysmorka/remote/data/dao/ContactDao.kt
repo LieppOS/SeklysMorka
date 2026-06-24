@@ -24,6 +24,9 @@ interface ContactDao {
     @Query("UPDATE authorized_contacts SET enabled = :enabled WHERE id = :id")
     suspend fun setEnabled(id: Long, enabled: Boolean)
 
+    @Query("UPDATE authorized_contacts SET canWipe = :canWipe WHERE id = :id")
+    suspend fun setCanWipe(id: Long, canWipe: Boolean)
+
     @Delete
     suspend fun delete(contact: AuthorizedContact)
 }

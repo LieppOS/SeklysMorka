@@ -12,6 +12,7 @@ import com.seklysmorka.remote.R
 import com.seklysmorka.remote.SeklysMorkaApp
 import com.seklysmorka.remote.data.entities.AuthorizedContact
 import com.seklysmorka.remote.databinding.DialogAddContactBinding
+import com.seklysmorka.remote.util.PhoneUtils
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
@@ -92,18 +93,23 @@ class ContactsPreferenceFragment : PreferenceFragmentCompat() {
             .setPositiveButton(R.string.save) { _, _ ->
                 val name = dialogBinding.editContactName.text?.toString()?.trim() ?: ""
                 val phone = dialogBinding.editContactPhone.text?.toString()?.trim() ?: ""
+                val normalizedPhone = PhoneUtils.normalizeToE164OrNull(phone)
                 val canWipe = dialogBinding.checkCanWipe.isChecked
 
-                if (name.isEmpty() || phone.isEmpty()) {
-                    Toast.makeText(requireContext(), "Name and phone required", Toast.LENGTH_SHORT)
+                if (name.isEmpty() || normalizedPhone == null) {
+                    Toast.makeText(requireContext(), "Name and valid E.164 phone required", Toast.LENGTH_SHORT)
                         .show()
                     return@setPositiveButton
                 }
 
                 viewLifecycleOwner.lifecycleScope.launch {
-                    app.database.contactDao().insert(
-                        AuthorizedContact(name = name, phoneNumber = phone, canWipe = canWipe)
-                    )
+                    runCatching {
+                        app.database.contactDao().insert(
+                            AuthorizedContact(name = name, phoneNumber = normalizedPhone, canWipe = canWipe)
+                        )
+                    }.onFailure {
+                        Toast.makeText(requireContext(), "Contact already exists", Toast.LENGTH_SHORT).show()
+                    }
                 }
             }
             .setNegativeButton(R.string.cancel, null)

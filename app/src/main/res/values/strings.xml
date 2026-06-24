@@ -3,6 +3,9 @@
     <string name="app_name">SeklysMorka</string>
     <string name="service_enabled">Service Enabled</string>
     <string name="master_pin">Master PIN</string>
+    <string name="owner_phone">Owner alert number</string>
+    <string name="owner_phone_summary">Receives SIM-change and intruder alerts</string>
+    <string name="owner_phone_not_set">Not set; first enabled contact is used as fallback</string>
     <string name="test_mode">Test Mode</string>
     <string name="test_mode_desc">Commands are logged but not executed</string>
     <string name="authorized_contacts">Authorized Contacts</string>
@@ -26,6 +29,10 @@
     <string name="notification_channel_desc">Notifications for SMS command processing</string>
     <string name="service_notification_title">SeklysMorka Active</string>
     <string name="service_notification_text">Listening for SMS commands</string>
+    <string name="tracking_notification_channel_name">Location Tracking</string>
+    <string name="tracking_notification_channel_desc">Notifications for daily location history recording</string>
+    <string name="tracking_notification_title">SeklysMorka tracking route</string>
+    <string name="tracking_notification_text">Recording daily location history</string>
     <string name="settings_summary">SMS remote control — locate, ring, lock, wipe</string>
     <string name="category_general">General</string>
     <string name="category_configuration">Configuration</string>
@@ -35,6 +42,14 @@
     <string name="master_pin_not_set">No PIN set</string>
     <string name="contacts_summary_format">%1$d authorized contacts</string>
     <string name="commands_summary_format">%1$d of %2$d enabled</string>
+    <string name="location_tracking">Track daily route</string>
+    <string name="location_tracking_summary">Record an opt-in local route history with a persistent notification</string>
+    <string name="location_history">Location History</string>
+    <string name="location_history_summary">View today’s route on an OpenStreetMap map</string>
+    <string name="location_history_empty">No route points recorded for today</string>
+    <string name="location_history_start">Start</string>
+    <string name="location_history_end">End</string>
+    <string name="location_history_route_title">Today’s route</string>
     <string name="log_summary">View recent command activity</string>
     <string name="contact_can_wipe"> (can wipe)</string>
     <string name="contact_disabled"> [disabled]</string>

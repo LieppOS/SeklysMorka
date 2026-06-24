@@ -66,6 +66,7 @@ class SettingsActivity : AppCompatActivity(),
         supportActionBar?.title = when (fragment) {
             is ContactsPreferenceFragment -> getString(R.string.authorized_contacts)
             is CommandsPreferenceFragment -> getString(R.string.commands)
+            is LocationHistoryFragment -> getString(R.string.location_history)
             is LogFragment -> getString(R.string.command_log)
             else -> getString(R.string.app_name)
         }
