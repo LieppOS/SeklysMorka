@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="@string/category_general">
+
+        <SwitchPreferenceCompat
+            android:key="service_enabled"
+            android:icon="@android:drawable/presence_online"
+            android:title="@string/service_enabled"
+            android:summary="@string/service_enabled_summary"
+            android:defaultValue="false" />
+
+        <EditTextPreference
+            android:key="master_pin"
+            android:icon="@android:drawable/ic_lock_lock"
+            android:title="@string/master_pin"
+            android:summary="@string/master_pin_not_set"
+            android:defaultValue="" />
+
+        <EditTextPreference
+            android:key="owner_phone"
+            android:icon="@android:drawable/ic_dialog_email"
+            android:title="@string/owner_phone"
+            android:summary="@string/owner_phone_not_set"
+            android:defaultValue="" />
+
+        <SwitchPreferenceCompat
+            android:key="test_mode"
+            android:icon="@android:drawable/ic_menu_manage"
+            android:title="@string/test_mode"
+            android:summary="@string/test_mode_desc"
+            android:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            android:key="location_tracking_enabled"
+            android:icon="@android:drawable/ic_menu_mylocation"
+            android:title="@string/location_tracking"
+            android:summary="@string/location_tracking_summary"
+            android:defaultValue="false" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/category_configuration">
+
+        <Preference
+            android:key="contacts"
+            android:icon="@android:drawable/ic_menu_myplaces"
+            android:title="@string/authorized_contacts"
+            android:summary="@string/no_contacts" />
+
+        <Preference
+            android:key="commands"
+            android:icon="@android:drawable/ic_menu_send"
+            android:title="@string/commands" />
+
+        <Preference
+            android:key="location_history"
+            android:icon="@android:drawable/ic_menu_mapmode"
+            android:title="@string/location_history"
+            android:summary="@string/location_history_summary" />
+
+        <Preference
+            android:key="log"
+            android:icon="@android:drawable/ic_menu_recent_history"
+            android:title="@string/command_log"
+            android:summary="@string/log_summary" />
+
+    </PreferenceCategory>
+</PreferenceScreen>

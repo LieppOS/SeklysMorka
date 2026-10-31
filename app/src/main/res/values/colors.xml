@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fallback palette. Android 12+ devices use the current system dynamic colors. -->
+    <color name="lineage_settings_accent">#006D40</color>
+    <color name="lineage_settings_on_accent">#FFFFFF</color>
+    <color name="lineage_settings_accent_container">#A5F2BD</color>
+    <color name="lineage_settings_on_accent_container">#00210F</color>
+    <color name="lineage_settings_secondary">#506352</color>
+    <color name="lineage_settings_surface">#FBFDF7</color>
+    <color name="lineage_settings_surface_container">#EEF2EA</color>
+    <color name="lineage_settings_surface_container_high">#E8ECE4</color>
+    <color name="lineage_settings_on_surface">#191C19</color>
+    <color name="lineage_settings_on_surface_variant">#414941</color>
+    <color name="lineage_settings_outline">#717971</color>
+    <color name="lineage_settings_outline_variant">#C1C9BF</color>
+    <color name="ic_launcher_background">#006D40</color>
+</resources>
